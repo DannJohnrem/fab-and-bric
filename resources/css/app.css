@@ -1,0 +1,221 @@
+@import 'tailwindcss';
+
+@import 'tw-animate-css';
+
+/* Mga font (naka-install sa project, hindi galing sa internet) */
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource-variable/sora';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * @theme inline: dito sinasabi sa Tailwind kung anong mga class ang puwede nating gamitin.
+ * Halimbawa, ang "--color-primary" ay gumagawa ng mga class na bg-primary at text-primary.
+ */
+@theme inline {
+    /* Mga font: font-sans para sa teksto, font-display para sa mga heading */
+    --font-sans:
+        'DM Sans Variable', ui-sans-serif, system-ui, sans-serif,
+        'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
+        'Noto Color Emoji';
+    --font-display: 'Sora Variable', ui-sans-serif, system-ui, sans-serif;
+
+    --radius-lg: var(--radius);
+    --radius-md: calc(var(--radius) - 2px);
+    --radius-sm: calc(var(--radius) - 4px);
+
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+
+    --color-card: var(--card);
+    --color-card-foreground: var(--card-foreground);
+
+    --color-popover: var(--popover);
+    --color-popover-foreground: var(--popover-foreground);
+
+    --color-primary: var(--primary);
+    --color-primary-foreground: var(--primary-foreground);
+
+    --color-secondary: var(--secondary);
+    --color-secondary-foreground: var(--secondary-foreground);
+
+    --color-muted: var(--muted);
+    --color-muted-foreground: var(--muted-foreground);
+
+    --color-accent: var(--accent);
+    --color-accent-foreground: var(--accent-foreground);
+
+    --color-destructive: var(--destructive);
+    --color-destructive-foreground: var(--destructive-foreground);
+
+    --color-border: var(--border);
+    --color-input: var(--input);
+    --color-ring: var(--ring);
+
+    --color-chart-1: var(--chart-1);
+    --color-chart-2: var(--chart-2);
+    --color-chart-3: var(--chart-3);
+    --color-chart-4: var(--chart-4);
+    --color-chart-5: var(--chart-5);
+
+    --color-sidebar: var(--sidebar);
+    --color-sidebar-foreground: var(--sidebar-foreground);
+    --color-sidebar-primary: var(--sidebar-primary);
+    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+    --color-sidebar-accent: var(--sidebar-accent);
+    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+    --color-sidebar-border: var(--sidebar-border);
+    --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Mga kulay ng Fab & Bric: bg-brand-coral, text-brand-teal, at iba pa */
+    --color-brand-coral: var(--brand-coral);
+    --color-brand-teal: var(--brand-teal);
+    --color-brand-teal-dark: var(--brand-teal-dark);
+}
+
+/* ========== LIGHT MODE (ang default) ========== */
+:root {
+    /* Mga kulay ng brand */
+    --brand-coral: #ff6b3d; /* maliwanag: para sa dekorasyon at malalaking elemento */
+    --brand-teal: #0f9d8a;
+    --brand-teal-dark: #0b7e6f; /* para sa teksto at button na puti ang letra */
+
+    --background: #ffffff;
+    --foreground: #1f2328; /* charcoal */
+    --card: #ffffff;
+    --card-foreground: #1f2328;
+    --popover: #ffffff;
+    --popover-foreground: #1f2328;
+
+    /* Pangunahing button: mas madilim na coral para mabasa ang puting letra */
+    --primary: #cf4318;
+    --primary-foreground: #ffffff;
+
+    --secondary: #f1eee9;
+    --secondary-foreground: #1f2328;
+    --muted: #f7f5f2; /* mainit na abuhin para sa mga seksyon */
+    --muted-foreground: #5f6670;
+    --accent: #f1eee9; /* kulay ng hover sa mga menu */
+    --accent-foreground: #1f2328;
+
+    --destructive: #b42318;
+    --destructive-foreground: #ffffff;
+
+    --border: #e6e2dc;
+    --input: #d9d4cc;
+    --ring: #e5532a;
+
+    --chart-1: #e5532a; /* coral */
+    --chart-2: #0f9d8a; /* teal */
+    --chart-3: #f2b134; /* amber */
+    --chart-4: #5b6b8c; /* abuhing-asul */
+    --chart-5: #1f2328; /* charcoal */
+
+    --radius: 0.5rem;
+
+    /* Sidebar ng admin at customer dashboard: madilim na charcoal */
+    --sidebar: #1f2328;
+    --sidebar-foreground: #f4f1ec;
+    --sidebar-primary: #ff6b3d;
+    --sidebar-primary-foreground: #1f2328;
+    --sidebar-accent: #2d333b;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #343b44;
+    --sidebar-ring: #ff6b3d;
+}
+
+/* ========== DARK MODE ========== */
+.dark {
+    --brand-coral: #ff6b3d;
+    --brand-teal: #2bc4ae;
+    --brand-teal-dark: #2bc4ae;
+
+    --background: #16191d;
+    --foreground: #f4f1ec;
+    --card: #1e2227;
+    --card-foreground: #f4f1ec;
+    --popover: #1e2227;
+    --popover-foreground: #f4f1ec;
+
+    --primary: #ff6b3d;
+    --primary-foreground: #1f2328;
+
+    --secondary: #2a3037;
+    --secondary-foreground: #f4f1ec;
+    --muted: #22272d;
+    --muted-foreground: #a3abb5;
+    --accent: #2a3037;
+    --accent-foreground: #f4f1ec;
+
+    --destructive: #f0605a;
+    --destructive-foreground: #1f2328;
+
+    --border: #343b44;
+    --input: #3c444e;
+    --ring: #ff6b3d;
+
+    --chart-1: #ff6b3d;
+    --chart-2: #2bc4ae;
+    --chart-3: #f2b134;
+    --chart-4: #8da0c4;
+    --chart-5: #f4f1ec;
+
+    --sidebar: #1a1e22;
+    --sidebar-foreground: #f4f1ec;
+    --sidebar-primary: #ff6b3d;
+    --sidebar-primary-foreground: #1f2328;
+    --sidebar-accent: #2a3037;
+    --sidebar-accent-foreground: #ffffff;
+    --sidebar-border: #343b44;
+    --sidebar-ring: #ff6b3d;
+}
+
+/* ========== MGA BASE STYLE ========== */
+@layer base {
+    * {
+        @apply border-border outline-ring/50;
+    }
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    body {
+        @apply bg-background text-foreground font-sans antialiased;
+    }
+
+    /* Ang mga heading ay Sora */
+    h1,
+    h2,
+    h3,
+    h4 {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+    }
+
+    /* Kung naka-"reduce motion" ang device ng bisita, patayin ang animation at smooth scroll */
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* Para sa lapad ng content ng mga pahina: class na container-page */
+@utility container-page {
+    margin-inline: auto;
+    width: 100%;
+    max-width: 80rem;
+    padding-inline: 1.5rem;
+}
